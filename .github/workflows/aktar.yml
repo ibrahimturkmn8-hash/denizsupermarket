@@ -1,0 +1,20 @@
+name: Site dosyalarini aktar
+on:
+  push:
+    paths: ['.github/workflows/aktar.yml']
+permissions:
+  contents: write
+jobs:
+  aktar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o /tmp/s.zip 'https://drive.usercontent.google.com/download?id=1vUqlo30DK7m4wjWfEU-24FbuK6edHgBy&export=download&confirm=t'
+          echo '28a54ba3e53935310b08ea8732882ac5ed013015aa0310b307b97d5b663f5000  /tmp/s.zip' | sha256sum -c -
+          unzip -qo /tmp/s.zip -d .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Site dosyalari v27'
+          git push
